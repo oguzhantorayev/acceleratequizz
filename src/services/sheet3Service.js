@@ -206,7 +206,10 @@ class Sheet3Service {
             selectedAnswer = response.response;
           }
           
-          return `${questionText} | Answer: ${selectedAnswer}`;
+          // Add correctness information
+          const isCorrect = response.correct ? 'CORRECT' : 'INCORRECT';
+          
+          return `${questionText} | Answer: ${selectedAnswer} | Result: ${isCorrect}`;
         })
       ];
       
